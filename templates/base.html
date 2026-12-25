@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}{% endblock %} - Intrusion Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+    <strong>Intrusion Detection</strong>
+    <nav>
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('front') }}">Video</a>
+        <a href="{{ url_for('webcam') }}">Live webcam</a>
+    </nav>
+</header>
+<main>{% block content %}{% endblock %}</main>
+<footer>
+    <p>YOLOv8 Lecture Series <a href="https://www.youtube.com/channel/UC--6PuiEdiQY8nasgNluSOA">YouTube Channel</a></p>
+</footer>
+{% block script %}{% endblock %}
+</body>
+</html>

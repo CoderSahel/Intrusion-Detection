@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Intrusion Detection</title>
+<meta name="description" content="Find people in a photo, a video or your webcam with YOLOv8. Try it in the browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M6 12V6h6M20 6h6v6M26 20v6h-6M12 26H6v-6' fill='none' stroke='%23fc0' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=1">
+<script defer src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/ort.wasm.min.js" integrity="sha384-tNxIwEqSlcdvKtUte98AsccPbDKM958LBXB/+3BLS42TTihXHKTWgdqPqXI/lot8" crossorigin="anonymous"></script>
+<script type="module" src="app.js?v=1"></script>
+</head>
+<body>
+<header>
+  <a class="name" href="#top">Intrusion Detection</a>
+  <nav><a href="#how">How it works</a><a href="#run">Run it</a><a href="https://github.com/CoderSahel/Intrusion-Detection">Code</a></nav>
+</header>
+<main id="top">
+  <section class="tool">
+    <div class="screen"><canvas id="view" width="960" height="600" aria-label="Your picture with people marked"></canvas></div>
+    <div class="panel">
+      <h1>Is anyone there?</h1>
+      <p>Give it a photo, a video or your webcam. It draws a box around every person it finds, using the same YOLOv8 model as the project.</p>
+      <div class="buttons">
+        <button id="sample">Try a sample photo</button>
+        <label class="button" for="file">Open a photo or video</label>
+        <input id="file" type="file" accept="image/*,video/*">
+        <button id="camera">Use my webcam</button>
+        <button id="stop" class="plain" hidden>Stop</button>
+      </div>
+      <label for="confidence">How sure it must be: <output id="confidence-value">50%</output></label>
+      <input id="confidence" type="range" min="10" max="90" value="50">
+      <p class="hint">Lower finds more people and makes more mistakes. The project itself uses 50%.</p>
+      <p id="status" role="status">Nothing loaded yet.</p>
+      <p class="hint">Everything runs on your device. Your pictures are not uploaded.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Read a frame.</strong> The app opens an uploaded video, or takes a picture from your webcam.</li>
+      <li><strong>Look for people.</strong> YOLOv8n checks the whole frame in one pass. It knows 80 kinds of object, and the app keeps only people.</li>
+      <li><strong>Drop weak guesses.</strong> Anything at 50% confidence or below is ignored.</li>
+      <li><strong>Show the result.</strong> The app draws the boxes and streams the frames back to the page until the video ends.</li>
+    </ol>
+    <p>The project is a Python app built with Flask, OpenCV and Ultralytics YOLOv8. This page runs a copy of its model converted to ONNX, so scores can differ slightly.</p>
+  </section>
+
+  <section id="run">
+    <h2>Run it on your computer</h2>
+    <pre tabindex="0">git clone https://github.com/CoderSahel/Intrusion-Detection.git
+cd Intrusion-Detection
+python3 -m venv .venv
+source .venv/bin/activate    # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python flaskapp.py</pre>
+    <p>Then open <code>http://localhost:5000</code>.</p>
+  </section>
+
+  <section>
+    <h2>Limits</h2>
+    <ul>
+      <li>It finds people. It does not know who is allowed to be there, has no restricted zones and sends no alerts.</li>
+      <li>It misses people who are far away, hidden or in the dark. Do not rely on it for security.</li>
+      <li>The model is Ultralytics' ready-made YOLOv8n. It was not trained for this project.</li>
+      <li>On a normal processor it handles a few frames a second.</li>
+    </ul>
+  </section>
+</main>
+<footer><p>Made by Sahel Bej. Model by <a href="https://github.com/ultralytics/ultralytics">Ultralytics</a>, AGPL-3.0. Sample photo from Ultralytics.</p></footer>
+</body>
+</html>

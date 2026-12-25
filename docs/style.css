@@ -1,0 +1,32 @@
+:root { color-scheme: light dark; --bg: #f3f2ec; --ink: #16161a; --soft: #5b5b60; --line: #cfcdc2; --mark: #ffcc00; --bad: #b3261e; }
+@media (prefers-color-scheme: dark) { :root { --bg: #131316; --ink: #efeee8; --soft: #a9a8a2; --line: #37373c; --bad: #ff9d94; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.55 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 3px; }
+header, main, footer { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-block: 18px; }
+.name { font-weight: 700; text-decoration: none; }
+nav { display: flex; gap: 18px; }
+h1 { font-size: clamp(2rem, 4vw, 2.9rem); line-height: 1.05; margin: 0 0 14px; }
+h2 { font-size: 1.5rem; margin: 0 0 12px; }
+section { padding: 36px 0; border-top: 1px solid var(--line); }
+section > p, li { max-width: 68ch; }
+li { margin-bottom: 8px; }
+.tool { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr); gap: 28px; border-top: 0; padding-top: 8px; }
+.screen { background: #111; min-height: 300px; display: grid; place-items: center; align-self: start; }
+canvas { display: block; max-width: 100%; max-height: 76vh; }
+.buttons { display: grid; gap: 10px; margin: 18px 0; }
+button, .button { display: block; width: 100%; padding: 12px 16px; border: 2px solid #16161a; background: var(--mark); color: #16161a; font: inherit; font-weight: 600; text-align: center; cursor: pointer; }
+.plain { background: transparent; color: var(--ink); border-color: var(--ink); }
+button:hover, .button:hover { filter: brightness(.93); }
+:focus-visible, #file:focus-visible + button { outline: 3px solid #2f6fed; outline-offset: 2px; }
+#file { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.buttons:has(#file:focus-visible) .button { outline: 3px solid #2f6fed; outline-offset: 2px; }
+[hidden] { display: none; }
+input[type=range] { width: 100%; accent-color: #c79a00; }
+.hint { color: var(--soft); font-size: .92rem; margin: 6px 0 14px; }
+#status { font-weight: 600; border-left: 5px solid var(--mark); padding-left: 12px; }
+#status.bad { color: var(--bad); }
+pre { overflow-x: auto; padding: 16px; background: #16161a; color: #efeee8; font-size: .92rem; }
+footer { border-top: 1px solid var(--line); padding-block: 20px; color: var(--soft); }
+@media (max-width: 800px) { .tool { grid-template-columns: minmax(0, 1fr); } .screen { min-height: 200px; } }
